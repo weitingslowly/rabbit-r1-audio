@@ -1,0 +1,3 @@
+# Rabbit R1 scroll wheel -> DPAD up/down
+key 103   DPAD_UP
+key 108   DPAD_DOWN

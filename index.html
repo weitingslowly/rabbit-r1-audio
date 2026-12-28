@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>030 // A-01 — Audio Carrier · 3D Interactive Archive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- 3D Viewport -->
+      <div id="viewport-container">
+        <canvas id="webgl-canvas"></canvas>
+
+        <!-- Top-Left Minimal Brand / Status Pill -->
+        <header class="top-bar">
+          <div class="brand-badge">
+            <span class="dot-cobalt"></span>
+            <span class="brand-title">030 // A-01</span>
+            <span class="brand-sep">/</span>
+            <span class="brand-sub">AUDIO CARRIER · 480×640</span>
+          </div>
+
+          <div class="quick-pills">
+            <button class="pill-btn" id="btn-import-audio" title="匯入本機 MP3 / FLAC / WAV">
+              + 匯入本地音樂
+            </button>
+            <input
+              type="file"
+              id="audio-file-input"
+              accept="audio/*,.mp3,.flac,.wav,.m4a,.ogg"
+              multiple
+              hidden
+            />
+            <button class="pill-btn" id="btn-gallery-mode" title="切換作品集展示模式 (G)">
+              作品集模式
+            </button>
+            <button class="pill-btn" id="btn-pocket-mode" title="模擬口袋熄屏省電播放 (P)">
+              口袋熄屏
+            </button>
+            <button class="pill-btn" id="btn-toggle-panel" title="收合/展開硬體控制台">
+              硬體控制台
+            </button>
+          </div>
+        </header>
+
+        <!-- 030 Gallery / Exhibition Mode Overlay (visible only in body.gallery-mode) -->
+        <div class="gallery-hud" id="gallery-hud" aria-hidden="true">
+          <div class="gallery-top-left">
+            <span class="gallery-cobalt-dot"></span>
+            <span class="gallery-mark">030</span>
+            <span class="gallery-slash">//</span>
+            <span class="gallery-code">A-01</span>
+            <span class="gallery-role">AUDIO CARRIER</span>
+          </div>
+
+          <div class="gallery-placard">
+            <div class="placard-kicker">OBJECT NO. A-01 · 2026</div>
+            <div class="placard-title">RE-EMBODIED POCKET AUDIO INSTRUMENT</div>
+            <div class="placard-spec">480×640 MONOCHROME · 8-BAND PEQ · LINEAGEOS</div>
+            <div class="placard-credit">030 BY WEITINGSLOWLY</div>
+          </div>
+
+          <div class="gallery-controls">
+            <button class="g-btn active" data-cam="hero">3/4</button>
+            <button class="g-btn" data-cam="front">正面</button>
+            <button class="g-btn" data-cam="back">背面</button>
+            <span class="g-div"></span>
+            <button class="g-swatch active" data-shell="orange" title="Leuchtorange" style="--swatch:#fe4e00"></button>
+            <button class="g-swatch" data-shell="black" title="Stealth Black" style="--swatch:#1d1e20"></button>
+            <button class="g-swatch" data-shell="chalk" title="Warm Chalk" style="--swatch:#e8e5dd"></button>
+            <button class="g-swatch" data-shell="clear" title="Smoked Clear" style="--swatch:linear-gradient(135deg, rgba(215,232,250,0.85) 0%, rgba(42,50,64,0.85) 55%, rgba(254,78,0,0.75) 100%)"></button>
+            <span class="g-div"></span>
+            <button class="g-btn" id="btn-gallery-turntable" title="開啟/關閉 60fps 自動緩轉 (R)">緩轉</button>
+            <button class="g-btn" id="btn-gallery-clean" title="純淨無字卡畫面 (H)">去字卡</button>
+            <button class="g-btn" id="btn-gallery-exit" title="返回工程控制台 (G)">退出 (G)</button>
+          </div>
+        </div>
+
+        <!-- Subtle Direct Interaction Hint -->
+        <div class="interaction-hint" id="interaction-hint">
+          <span>滾輪 / ↑↓ 捲動</span>
+          <span>·</span>
+          <span>單擊側鍵 確認</span>
+          <span>·</span>
+          <span>雙擊側鍵 / Esc 返回</span>
+          <span>·</span>
+          <span>長按側鍵 熄屏</span>
+          <span>·</span>
+          <span>按住側鍵+滾輪 切歌</span>
+        </div>
+
+        <!-- Bottom Floating Studio Bar -->
+        <footer class="bottom-bar">
+          <div class="bar-group">
+            <span class="group-label">視角</span>
+            <button class="seg-btn active" data-cam="hero">3/4 展示</button>
+            <button class="seg-btn" data-cam="front">正面 480×640</button>
+            <button class="seg-btn" data-cam="hand">手持視角</button>
+            <button class="seg-btn" data-cam="side">側面按鍵</button>
+            <button class="seg-btn" data-cam="back">背面</button>
+          </div>
+
+          <div class="bar-divider"></div>
+
+          <div class="bar-group">
+            <span class="group-label">介面風格</span>
+            <button class="seg-btn active" data-theme="sp01">SP-01 Dark</button>
+            <button class="seg-btn" data-theme="te">TE Field</button>
+            <button class="seg-btn" data-theme="classic">Classic</button>
+          </div>
+
+          <div class="bar-divider"></div>
+
+          <div class="bar-group">
+            <span class="group-label">機身</span>
+            <button class="swatch-btn active" data-shell="orange" title="Leuchtorange" style="--swatch:#fe4e00"></button>
+            <button class="swatch-btn" data-shell="black" title="Stealth Black" style="--swatch:#1d1e20"></button>
+            <button class="swatch-btn" data-shell="chalk" title="Warm Chalk" style="--swatch:#e8e5dd"></button>
+            <button class="swatch-btn" data-shell="clear" title="Smoked Clear 透明探索版" style="--swatch:linear-gradient(135deg, rgba(215,232,250,0.85) 0%, rgba(42,50,64,0.85) 55%, rgba(254,78,0,0.75) 100%)"></button>
+          </div>
+
+          <div class="bar-divider"></div>
+
+          <div class="bar-group">
+            <span class="group-label">密度</span>
+            <button class="seg-btn active" data-dpi="320">320 dpi</button>
+            <button class="seg-btn" data-dpi="180">180 dpi</button>
+          </div>
+        </footer>
+      </div>
+
+      <!-- Right Collapsible Hardware & Telemetry Inspector -->
+      <aside class="inspector-panel" id="inspector-panel">
+        <div class="panel-section">
+          <div class="section-header">
+            <span>實體按鍵模擬</span>
+            <span class="mono-tag">MT6765 / LineageOS</span>
+          </div>
+          <div class="hw-controls-grid">
+            <button class="hw-btn" id="hw-wheel-up">
+              <span class="hw-key">↑</span>
+              <span class="hw-lbl">滾輪上</span>
+            </button>
+            <button class="hw-btn" id="hw-wheel-down">
+              <span class="hw-key">↓</span>
+              <span class="hw-lbl">滾輪下</span>
+            </button>
+            <button class="hw-btn primary" id="hw-ptt-short">
+              <span class="hw-key">↵</span>
+              <span class="hw-lbl">PTT 單擊 (確認)</span>
+            </button>
+            <button class="hw-btn" id="hw-ptt-double">
+              <span class="hw-key">ESC</span>
+              <span class="hw-lbl">PTT 雙擊 (返回)</span>
+            </button>
+            <button class="hw-btn" id="hw-ptt-long">
+              <span class="hw-key">P</span>
+              <span class="hw-lbl">PTT 長按 (熄屏)</span>
+            </button>
+            <button class="hw-btn" id="hw-cam-flip">
+              <span class="hw-key">C</span>
+              <span class="hw-lbl">翻轉相機鏡頭</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-header">
+            <span>電源與無線狀態</span>
+            <span class="mono-tag" id="tel-mode-tag">LOCAL MODE</span>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="tel-card">
+              <div class="tel-label">Wi-Fi (svc wifi)</div>
+              <div class="tel-value" id="tel-wifi-status">OFF · 省電</div>
+              <div class="tel-sub" id="tel-wifi-sub">僅 Spotify 時自動啟用</div>
+            </div>
+            <div class="tel-card">
+              <div class="tel-label">Bluetooth 5.0</div>
+              <div class="tel-value" id="tel-bt-status">已連線</div>
+              <div class="tel-sub" id="tel-bt-sub">AirPods Pro 2 · AAC</div>
+            </div>
+            <div class="tel-card">
+              <div class="tel-label">估算耗電電流</div>
+              <div class="tel-value mono" id="tel-power-ma">74 mA</div>
+              <div class="tel-sub" id="tel-power-est">預估續航 ~13.5h</div>
+            </div>
+            <div class="tel-card">
+              <div class="tel-label">模擬電量 (1000mAh)</div>
+              <div class="tel-value mono" id="tel-battery">86%</div>
+              <div class="tel-sub" id="tel-screen-state">螢幕亮起 · 60Hz</div>
+            </div>
+          </div>
+
+          <div class="sound-row">
+            <label class="toggle-label">
+              <input type="checkbox" id="chk-haptic-sound" />
+              <span>實體滾輪 / 按鍵微觸感音效</span>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="chk-lcd-grid" />
+              <span>顯示 TFT 像素網格質感</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="panel-section log-section">
+          <div class="section-header">
+            <span>adb / getevent 即時紀錄</span>
+            <button class="mini-clear-btn" id="btn-clear-log">清除</button>
+          </div>
+          <div class="event-log" id="event-log"></div>
+        </div>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,2 @@
+# Rabbit R1 side button -> ENTER (wakes screen). Installed to /data/system/devices/keylayout/
+key 116   ENTER   WAKE

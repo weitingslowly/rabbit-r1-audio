@@ -1,0 +1,31 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / Vite
+node_modules/
+dist/
+*.log
+npm-debug.log*
+
+# Local Secrets & Signing Keys
+.env
+.env.*
+*.keystore
+*.jks
+*.p12
+
+# Large Local SDKs, GSI Images & Third-Party APKs (~5GB)
+tools/
+
+# Device Compiled Build Outputs
+device/out/
+device/overlay_*/out/
+*.apk
+
+# Legacy Scratch Folder
+onlyForClaude/

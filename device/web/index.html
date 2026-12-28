@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+<style>
+@font-face { font-family: 'Inter'; font-weight: 400; src: url(fonts/inter-400.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 500; src: url(fonts/inter-500.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; src: url(fonts/inter-600.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 700; src: url(fonts/inter-700.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url(fonts/ibm-plex-mono-400.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; src: url(fonts/ibm-plex-mono-500.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 600; src: url(fonts/ibm-plex-mono-600.woff2) format('woff2'); }
+html, body { margin: 0; padding: 0; background: #000; overflow: hidden; width: 100%; height: 100%;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+#screen { display: block; width: 100vw; height: 100vh; }
+/* hidden text forces fonts to load before first canvas paint */
+#fontwarm { position: absolute; left: -999px; font-family: 'Inter'; }
+#fontwarm b { font-weight: 700; } #fontwarm i { font-family: 'IBM Plex Mono'; font-style: normal; }
+</style>
+</head>
+<body>
+<div id="fontwarm">a<b>a</b><i>a</i></div>
+<script src="app.js"></script>
+</body>
+</html>
