@@ -2,7 +2,7 @@
 
 # `030 // A-01` — Audio Carrier
 
-**Re-embodied Pocket Audio Instrument · `030 by weitingslowly`**
+**Re-embodied Pocket Audio Instrument · `weitingslowly`**
 
 *Stripping a Rabbit R1 down to a pure monochrome dedicated music player — custom LineageOS audio OS, 8-band parametric EQ, built-in Dachen Zhuyin search, and an interactive Three.js 3D hardware archive.*
 
@@ -90,5 +90,5 @@ docs/
 
 ## Credits
 
-- Designed & built by **030 by weitingslowly** (`@weitingslowly_030`).
+- Designed & built by **weitingslowly** (`@weitingslowly_030`).
 - Offline Zhuyin dictionary derived from McBopomofo (MIT License).
