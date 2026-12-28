@@ -78,6 +78,7 @@ const btnPocket = document.getElementById('btn-pocket-mode');
 const btnGallery = document.getElementById('btn-gallery-mode');
 const btnGalleryTurntable = document.getElementById('btn-gallery-turntable');
 const btnGalleryClean = document.getElementById('btn-gallery-clean');
+const btnGalleryShot = document.getElementById('btn-gallery-shot');
 const btnGalleryExit = document.getElementById('btn-gallery-exit');
 const galleryHud = document.getElementById('gallery-hud');
 const panel = document.getElementById('inspector-panel');
@@ -256,8 +257,19 @@ function setGalleryMode(on) {
   setTimeout(() => studio.resize(), 280);
 }
 
+function downloadStudioShot(filename = '030-a01-shot.png') {
+  const dataUrl = studio.capturePng();
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
 btnGallery?.addEventListener('click', () => setGalleryMode(!galleryActive));
 btnGalleryExit?.addEventListener('click', () => setGalleryMode(false));
+btnGalleryShot?.addEventListener('click', () => downloadStudioShot(`030-a01-${os.currentView().id}.png`));
 btnGalleryTurntable?.addEventListener('click', () => {
   turntableActive = !turntableActive;
   studio.setTurntable(turntableActive);
@@ -492,6 +504,9 @@ window.addEventListener('keydown', (e) => {
     galleryClean = !galleryClean;
     document.body.classList.toggle('gallery-clean', galleryClean);
     btnGalleryClean?.classList.toggle('active', galleryClean);
+  } else if ((e.key === 's' || e.key === 'S') && galleryActive) {
+    e.preventDefault();
+    downloadStudioShot(`030-a01-${os.currentView().id}.png`);
   } else if (e.key === 'c' || e.key === 'C') {
     const flipped = studio.r1.flipCamera();
     audio.playCameraServo();

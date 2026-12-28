@@ -4,7 +4,7 @@ import { buildRabbitR1Model } from './r1Model.js';
 
 const CAMERA_PRESETS = {
   hero: { pos: [-4.4, 2.3, 15.2], target: [0, -0.25, 0] },
-  front: { pos: [-0.8, -0.15, 13.0], target: [-0.8, -0.15, 0] },
+  front: { pos: [0.0, -0.05, 15.8], target: [0.0, -0.05, 0] },
   hand: { pos: [-1.8, -1.9, 13.8], target: [0.1, -0.3, 0] },
   side: { pos: [12.0, 1.2, 7.2], target: [0.4, -0.1, 0] },
   back: { pos: [3.8, 2.1, -15.2], target: [0, -0.25, 0] },
@@ -205,6 +205,13 @@ export class StudioScene {
   setTurntable(enabled) {
     this.controls.autoRotate = Boolean(enabled);
     if (enabled) this._camAnim = null;
+  }
+
+  capturePng() {
+    this.screenRenderer.render();
+    this.r1.screenTexture.needsUpdate = true;
+    this.renderer.render(this.scene, this.camera);
+    return this.canvas.toDataURL('image/png');
   }
 
   setCameraPreset(name) {
