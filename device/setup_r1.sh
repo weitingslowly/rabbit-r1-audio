@@ -46,12 +46,3 @@ $A shell cmd package set-home-activity --user 0 com.r1.audio/.MainActivity
 echo "After reboot run: adb shell dpm set-device-owner com.r1.audio/.AdminReceiver, then kill the app process once"
 $A shell mkdir -p /sdcard/Music
 echo "Rebooting..."; $A reboot
-
-# --- Chinese input (Gboard 注音/手寫, dark) ---
-if [ -f "$ROOT/tools/apk_gboard/gboard.apk" ]; then
-  "$A" install -r -g "$ROOT/tools/apk_gboard/gboard.apk"
-  G=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
-  "$A" shell "ime enable $G; ime set $G"
-fi
-"$A" shell cmd uimode night yes
-# 注意：Gboard 的「手寫」版面需要在 Gboard 設定 → Languages → 繁體中文 手動勾選一次

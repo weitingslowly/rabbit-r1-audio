@@ -109,7 +109,8 @@ src/
   scene/       Three.js Rabbit R1 CAD model & Black-Studio HDRI lighting
   data/        Mock simulator library & offline input dictionary
 public/
-  models/      Extracted Rabbit R1 CAD STL parts (body / wheel / button)
+  models/      Rabbit R1 STL parts (body / wheel / button) — from "Dummy Rabbit R1"
+               by LargeGlassOfMilk (Thingiverse 6436363), CC BY-SA
 device/
   android/     LineageOS WebView kiosk launcher, Spotify App Remote, DynamicsProcessing EQ
   web/         Device bridge bundling src/os/ directly onto physical hardware
