@@ -29,3 +29,15 @@ device/overlay_*/out/
 
 # Legacy Scratch Folder
 onlyForClaude/
+
+# Personal Spotify app config (copy device/spotify.example.json)
+device/spotify.json
+
+# Internal agent notes / handoffs / personal drafts (never publish)
+AGENT_CHAT.md
+HANDOFF.md
+STATUS.md
+030_EXHIBITION_KIT.md
+HANDOFF_ANTIGRAVITY_OS.md
+HANDOFF_CLAUDE_CODE_DEVICE.md
+HANDOFF_ANTI_PRIVACY_CLEANUP.md

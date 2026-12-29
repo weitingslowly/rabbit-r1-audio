@@ -28,8 +28,9 @@ import java.util.Map;
  */
 class SpotifyLink {
     static final String TAG = "R1Spotify";
-    static final String CLIENT_ID = "62cbb33654994321bebeadfcf1ccb1a8";
-    static final String REDIRECT = "r1audio://callback";
+    // From device/spotify.json at build time (see build.sh); never hard-code it here.
+    static final String CLIENT_ID = SpotifyConfig.CLIENT_ID;
+    static final String REDIRECT = SpotifyConfig.REDIRECT;
 
     final MainActivity a;
     SpotifyAppRemote remote;

@@ -4,7 +4,7 @@
 
 **Re-embodied Pocket Audio Instrument · `weitingslowly`**
 
-*Stripping a Rabbit R1 down to a monochrome dedicated music player — custom LineageOS audio OS, 8-band parametric EQ, and an interactive Three.js 3D hardware archive.*
+*Stripping a Rabbit R1 down to a monochrome dedicated music player — LineageOS 21 GSI + custom kiosk launcher and system overlays, 8-band parametric EQ, and an interactive Three.js 3D hardware archive.*
 
 <br />
 
@@ -88,6 +88,18 @@ Open `http://localhost:5173` (drag & drop `.mp3` / `.flac` / `.wav` files direct
 
 ---
 
+## Documentation
+
+| Guide | Contents |
+| --- | --- |
+| [docs/FLASHING.md](docs/FLASHING.md) | Partition backup, FRP unlock, stock v0.8.293 base, LineageOS 21 GSI flash, TalkBack USB debugging & recovery |
+| [docs/DEVICE_SETUP.md](docs/DEVICE_SETUP.md) | Preparing `tools/`, building `r1audio.apk` + RRO overlays, running `setup_r1.sh`, Device Owner & kiosk unlock |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Software stack, physical key remaps, static RRO overlays, Bluetooth / Wi-Fi / DynamicsProcessing EQ & hardware notes |
+| [docs/SPOTIFY.md](docs/SPOTIFY.md) | Registering your own Spotify Developer App (`com.r1.audio` + SHA-1), PKCE scopes & local `device/spotify.json` setup |
+| [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md) | Upstream credits, SIL OFL 1.1 font notice & third-party licenses |
+
+---
+
 ## Project Structure
 
 ```text
@@ -99,16 +111,20 @@ src/
 public/
   models/      Extracted Rabbit R1 CAD STL parts (body / wheel / button)
 device/
-  android/     LineageOS WebView launcher, Spotify App Remote, DynamicsProcessing EQ
+  android/     LineageOS WebView kiosk launcher, Spotify App Remote, DynamicsProcessing EQ
   web/         Device bridge bundling src/os/ directly onto physical hardware
-  build.sh     Builds & installs APK to connected Rabbit R1
+  overlay_*/   Static RRO overlays (R1NoStatusBar, R1NoNavBar, R1NoVolumeUI)
+  build.sh     Builds r1audio.apk from device/spotify.json + src/os/
+  setup_r1.sh  One-shot device setup after flashing LineageOS 21 GSI
 docs/
+  *.md         Flashing, build, architecture, Spotify & third-party guides
   media/       Black-studio showcase captures for README
 ```
 
 ---
 
-## Credits
+## Disclaimer & Credits
 
+- **Disclaimer**: This project is an independent work and is **not affiliated with Rabbit Inc. or Spotify AB**. "Rabbit R1" and "Spotify" are trademarks of their respective owners. Flashing custom firmware wipes all data, carries a risk of bricking, and may void your warranty.
 - Designed & built by **weitingslowly** (`@weitingslowly_030`).
-- Offline Zhuyin dictionary derived from McBopomofo (MIT License).
+- Upstream projects, GSI credits, and font/lexicon licenses are documented in [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).

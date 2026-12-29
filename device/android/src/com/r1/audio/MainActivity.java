@@ -706,8 +706,12 @@ public class MainActivity extends Activity {
                 }
                 Log.i(TAG, "kiosk " + (lock ? "locked" : "unlocked"));
             }
-        }, kioskFilter(), Context.RECEIVER_EXPORTED);
+        }, kioskFilter(), KIOSK_SENDER_PERMISSION, null, Context.RECEIVER_EXPORTED);
     }
+
+    // Only the adb shell may lock/unlock: it holds android.permission.DUMP, which
+    // normal apps can never be granted (signature|privileged|development).
+    static final String KIOSK_SENDER_PERMISSION = "android.permission.DUMP";
 
     static IntentFilter kioskFilter() {
         IntentFilter f = new IntentFilter("com.r1.audio.UNLOCK");
